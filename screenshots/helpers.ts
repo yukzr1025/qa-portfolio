@@ -58,3 +58,35 @@ function crc32(data: Buffer): number {
   }
   return (crc ^ 0xffffffff) >>> 0;
 }
+
+/** 記号をつける要素（label は A、B、C … のような短い記号） */
+export type Mark = { label: string; selector: string };
+
+/**
+ * 画面の要素に赤い枠と記号を重ねて撮る。画面仕様書の「画面の構成」用
+ * 重ねた枠と記号は、撮り終わったら取り除く（サイトそのものは変えない）
+ */
+export async function captureWithMarks(page: Page, screen: string, name: string, marks: Mark[]): Promise<void> {
+  await page.mouse.move(0, 0);
+  await page.evaluate((items) => {
+    const layer = document.createElement('div');
+    layer.id = '__spec-marks';
+    layer.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;z-index:2147483647;pointer-events:none;';
+    for (const { label, selector } of items) {
+      const el = document.querySelector(selector);
+      if (!el) throw new Error(`記号 ${label} の要素が見つかりません：${selector}`);
+      const r = el.getBoundingClientRect();
+      const x = r.left + window.scrollX;
+      const y = r.top + window.scrollY;
+      const box = document.createElement('div');
+      box.style.cssText = `position:absolute;left:${x - 3}px;top:${y - 3}px;width:${r.width + 6}px;height:${r.height + 6}px;border:2px solid #e8380d;border-radius:4px;box-sizing:border-box;`;
+      const badge = document.createElement('div');
+      badge.textContent = label;
+      badge.style.cssText = `position:absolute;left:${x - 14}px;top:${y - 14}px;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:#e8380d;color:#fff;font:bold 13px/22px sans-serif;text-align:center;box-sizing:border-box;`;
+      layer.append(box, badge);
+    }
+    document.body.append(layer);
+  }, marks);
+  await page.screenshot({ path: path.join(imageDir(screen), `${name}.png`), fullPage: true });
+  await page.evaluate(() => document.getElementById('__spec-marks')?.remove());
+}

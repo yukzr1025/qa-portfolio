@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { capture, PC, SP } from './helpers';
+import { capture, captureWithMarks, PC, SP, type Mark } from './helpers';
 
 /**
  * SCR-01 ログイン画面のスクリーンショット
@@ -8,12 +8,28 @@ import { capture, PC, SP } from './helpers';
 const SCREEN = 'SCR-01-login';
 const errorMessage = (id: 'email' | 'password') => `#${id}-message`;
 
+/** 画面の構成の記号。画面仕様書「2. 画面イメージ」の対応表と合わせる */
+const MARKS: Mark[] = [
+  { label: 'A', selector: 'nav a[href="./index.html"]' },
+  { label: 'B', selector: 'nav a[href="./plans.html"]' },
+  { label: 'C', selector: 'nav a[href="./signup.html"]' },
+  { label: 'D', selector: 'nav a[href="./login.html"]' },
+  { label: 'E', selector: '#email' },
+  { label: 'F', selector: '#password' },
+  { label: 'G', selector: '#login-button' },
+  { label: 'H', selector: 'footer a' },
+];
+
 test.describe('PC', () => {
   test.use({ viewport: PC });
 
   test.beforeEach(async ({ page }) => {
     await page.goto('login.html');
     await expect(page.getByRole('heading', { name: 'ログイン' })).toBeVisible();
+  });
+
+  test('00 画面の構成（記号つき）', async ({ page }) => {
+    await captureWithMarks(page, SCREEN, '00-layout', MARKS);
   });
 
   test('01 初期表示', async ({ page }) => {

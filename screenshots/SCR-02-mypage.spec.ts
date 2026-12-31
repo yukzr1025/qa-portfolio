@@ -1,11 +1,31 @@
 import { test, expect, type Page } from '@playwright/test';
-import { capture, login, solidPng, PC, SP } from './helpers';
+import { capture, captureWithMarks, login, solidPng, PC, SP, type Mark } from './helpers';
 
 /**
  * SCR-02 マイページのスクリーンショット
  * 画面仕様書：docs/screens/SCR-02-mypage.md
  */
 const SCREEN = 'SCR-02-mypage';
+
+/** 画面の構成の記号。画面仕様書「2. 画面イメージ」の対応表と合わせる */
+const MARKS: Mark[] = [
+  { label: 'A', selector: 'nav a[href="./index.html"]' },
+  { label: 'B', selector: 'nav a[href="./plans.html"]' },
+  { label: 'C', selector: 'nav a[href="./mypage.html"]' },
+  { label: 'D', selector: '#logout-form button' },
+  { label: 'E', selector: 'h2' },
+  { label: 'F', selector: '#email' },
+  { label: 'G', selector: '#username' },
+  { label: 'H', selector: '#rank' },
+  { label: 'I', selector: '#address' },
+  { label: 'J', selector: '#tel' },
+  { label: 'K', selector: '#gender' },
+  { label: 'L', selector: '#birthday' },
+  { label: 'M', selector: '#notification' },
+  { label: 'N', selector: '#icon-link' },
+  { label: 'O', selector: '#delete-form button' },
+  { label: 'P', selector: 'footer a' },
+];
 
 /** 会員登録画面から、必須の項目と任意の項目をすべて入力して登録する（登録後はマイページが開く） */
 async function signup(page: Page): Promise<void> {
@@ -42,6 +62,7 @@ test.describe('PC', () => {
     await page.waitForURL('**/mypage.html');
     await expect(page.locator('#icon-holder img')).toBeVisible();
     await capture(page, SCREEN, '02-registered-member');
+    await captureWithMarks(page, SCREEN, '00-layout', MARKS);
   });
 
   test('03 存在しない会員の Cookie で開く（A-09、SUS-006）', async ({ page, context, baseURL }) => {
