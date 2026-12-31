@@ -1,0 +1,17 @@
+{
+  "name": "qa-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HOTEL PLANISPHERE を題材にした、画面仕様書・テスト設計・E2Eテストのポートフォリオ",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "screenshots": "playwright test --config playwright.screenshots.config.ts"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.8"
+  }
+}
