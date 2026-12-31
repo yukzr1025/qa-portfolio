@@ -47,13 +47,13 @@ async function signup(page: Page): Promise<void> {
 test.describe('PC', () => {
   test.use({ viewport: PC });
 
-  test('01 あらかじめ用意された会員（A-01、A-05）', async ({ page }) => {
+  test('01 あらかじめ用意された会員（A-21）', async ({ page }) => {
     await login(page, 'ichiro@example.com', 'password');
     await expect(page.locator('#username')).toHaveText('山田一郎');
     await capture(page, SCREEN, '01-preset-member');
   });
 
-  test('02 会員登録した会員（アイコン設定済み）（A-01、A-04、A-06）', async ({ page }) => {
+  test('02 会員登録した会員（アイコン設定済み）（A-06、A-20）', async ({ page }) => {
     await signup(page);
     await page.locator('#icon-link').click();
     await page.waitForURL('**/icon.html');
@@ -65,7 +65,7 @@ test.describe('PC', () => {
     await captureWithMarks(page, SCREEN, '00-layout', MARKS);
   });
 
-  test('03 存在しない会員の Cookie で開く（A-09、SUS-006）', async ({ page, context, baseURL }) => {
+  test('03 存在しない会員の Cookie で開く（A-24、SUS-006）', async ({ page, context, baseURL }) => {
     await context.addCookies([{ name: 'session', value: 'ghost@example.com', url: baseURL! }]);
     await page.goto('mypage.html');
     await expect(page.getByRole('heading', { name: 'マイページ' })).toBeVisible();

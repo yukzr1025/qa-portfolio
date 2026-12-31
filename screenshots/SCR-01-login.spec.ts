@@ -32,17 +32,17 @@ test.describe('PC', () => {
     await captureWithMarks(page, SCREEN, '00-layout', MARKS);
   });
 
-  test('01 初期表示', async ({ page }) => {
+  test('01 初期表示（A-20）', async ({ page }) => {
     await capture(page, SCREEN, '01-initial');
   });
 
-  test('02 未入力エラー（A-02）', async ({ page }) => {
+  test('02 未入力エラー（A-09）', async ({ page }) => {
     await page.locator('#login-button').click();
     await expect(page.locator(errorMessage('email'))).toHaveText('このフィールドを入力してください。');
     await capture(page, SCREEN, '02-error-required');
   });
 
-  test('03 メールアドレスの形式違い（A-03）', async ({ page }) => {
+  test('03 メールアドレスの形式違い（A-10）', async ({ page }) => {
     await page.locator('#email').fill('ichiro');
     await page.locator('#password').fill('password');
     await page.locator('#login-button').click();
@@ -50,7 +50,7 @@ test.describe('PC', () => {
     await capture(page, SCREEN, '03-error-email-format');
   });
 
-  test('04・05 認証エラー（A-04）と、入力を直したあとの表示（A-06、SUS-002）', async ({ page }) => {
+  test('04・05 認証エラー（A-11）と、入力を直したあとの表示（A-06、SUS-002）', async ({ page }) => {
     await page.locator('#email').fill('ichiro@example.com');
     await page.locator('#password').fill('wrong');
     await page.locator('#login-button').click();
