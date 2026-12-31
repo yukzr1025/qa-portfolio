@@ -19,13 +19,15 @@ qa-portfolio/
 │   │   └── suspected-issues.md  # 不具合疑惑リストのテンプレート
 │   ├── screens/                 # 画面仕様書（画面ごとに1ファイル）
 │   │   ├── SCR-01-login.md      # ログイン
+│   │   ├── SCR-02-mypage.md     # マイページ
 │   │   └── images/              # 画面仕様書に貼るスクリーンショット（画面ごとのフォルダ）
 │   ├── suspected-issues.md      # 不具合疑惑リスト
 │   ├── test-plan.md             # テスト計画書（範囲・方針・環境・スケジュール）（作成予定）
 │   └── test-viewpoints.md       # テスト観点表（画面・機能ごとの観点）（作成予定）
 ├── screenshots/                 # 画面仕様書のスクリーンショットを撮るスクリプト（Playwright）
 │   ├── helpers.ts               # 保存先・画面サイズなどの共通処理
-│   └── SCR-01-login.spec.ts     # ログイン画面
+│   ├── SCR-01-login.spec.ts     # ログイン画面
+│   └── SCR-02-mypage.spec.ts    # マイページ
 ├── tests/                       # Playwright のE2Eテスト
 │   ├── login.spec.ts            # ログイン：成功・失敗（作成予定）
 │   └── reserve.spec.ts          # 宿泊予約（作成予定）
