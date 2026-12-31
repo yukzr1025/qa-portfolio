@@ -13,7 +13,12 @@
 ```
 qa-portfolio/
 ├── README.md                    # このファイル。ポートフォリオの概要と構成
-├── docs/                        # テスト設計のドキュメント
+├── docs/                        # 仕様・テスト設計のドキュメント
+│   ├── templates/               # ドキュメントのテンプレート
+│   │   ├── screen-spec.md       # 画面仕様書のテンプレート
+│   │   └── suspected-issues.md  # 不具合疑惑リストのテンプレート
+│   ├── screens/                 # 画面仕様書（画面ごとに1ファイル）（作成予定）
+│   ├── suspected-issues.md      # 不具合疑惑リスト（作成予定）
 │   ├── test-plan.md             # テスト計画書（範囲・方針・環境・スケジュール）（作成予定）
 │   └── test-viewpoints.md       # テスト観点表（画面・機能ごとの観点）（作成予定）
 ├── tests/                       # Playwright のE2Eテスト
@@ -29,7 +34,9 @@ qa-portfolio/
 
 ## 成果物の流れ
 
-1. **テスト計画書**（`docs/test-plan.md`）で、何をどこまでテストするかを決める
-2. **テスト観点表**（`docs/test-viewpoints.md`）で、確認すべき観点を洗い出す
-3. 観点のうち、繰り返し確認したいものを **Playwright のテスト**（`tests/`）にする
-4. **GitHub Actions**（`.github/workflows/`）で、push のたびに自動でテストを実行する
+1. **画面仕様書**（`docs/screens/`）：公式の仕様書がないため、今の画面の動きを正として仕様を書き起こす
+   - 書き起こしの途中で見つけた不具合の疑いは、**不具合疑惑リスト**（`docs/suspected-issues.md`）に根拠つきで切り出す
+2. **テスト計画書**（`docs/test-plan.md`）で、何をどこまでテストするかを決める
+3. **テスト観点表**（`docs/test-viewpoints.md`）で、画面仕様書の項目ごとに確認すべき観点を洗い出す
+4. 観点のうち、繰り返し確認したいものを **Playwright のテスト**（`tests/`）にする
+5. **GitHub Actions**（`.github/workflows/`）で、push のたびに自動でテストを実行する
