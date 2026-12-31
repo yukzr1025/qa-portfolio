@@ -19,6 +19,18 @@
 | ログイン | 不要（ログイン済みで開くとトップページへ移動する。A-08 参照） |
 | 関連する画面 | トップページ、SCR-02 マイページ、会員登録 |
 
+## 画面イメージ
+
+画像は2倍の解像度で撮影しています。クリックすると原寸で開きます。
+
+| 初期表示（PC） | 初期表示（スマートフォン） |
+|---|---|
+| <img src="images/SCR-01-login/01-initial.png" width="480" alt="ログイン画面の初期表示（PC）"> | <img src="images/SCR-01-login/06-initial-sp.png" width="200" alt="ログイン画面の初期表示（スマートフォン）"> |
+
+| 未入力エラー（A-02） | メールアドレスの形式違い（A-03） | 認証エラー（A-04） |
+|---|---|---|
+| <img src="images/SCR-01-login/02-error-required.png" width="320" alt="両方未入力で送信したときのエラー表示"> | <img src="images/SCR-01-login/03-error-email-format.png" width="320" alt="メールアドレスの形式違いのエラー表示"> | <img src="images/SCR-01-login/04-error-mismatch.png" width="320" alt="メールアドレスまたはパスワードが違うときのエラー表示"> |
+
 ## 2. 画面遷移
 
 | No | 遷移元 | 操作・条件 | 遷移先 | 備考 |
@@ -105,6 +117,7 @@
 | 確認した環境 | ローカル（[hotel-example-site](https://github.com/takeyaqa/hotel-example-site) のコミット `043a443`、`node scripts/server.js` で起動） |
 | ブラウザ | Google Chrome for Testing 158（Playwright 1.63 で操作） |
 | 画面サイズ | PC（1280×800）、スマートフォン相当（375×740） |
+| スクリーンショット | Playwright で撮影（2倍の解像度、ページ全体） |
 
 ## 変更履歴
 

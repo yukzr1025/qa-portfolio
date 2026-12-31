@@ -32,6 +32,22 @@ docs/screens/{画面ID}-{英語名}.md（例：docs/screens/SCR-02-login.md）�
 | ログイン | {不要 ／ 必要 ／ どちらでも可（表示が変わる）} |
 | 関連する画面 | {SCR-00 画面名、…} |
 
+## 画面イメージ
+
+<!--
+画像は docs/screens/images/{画面ID}-{英語名}/ に置き、
+「01-initial.png」「02-error-required.png」のように番号＋内容で名前をつけます。
+どの状態の画面か（動作の番号など）を見出しに書いてください。
+-->
+
+| 初期表示（PC） | 初期表示（スマートフォン） |
+|---|---|
+| <img src="images/{SCR-00-xxx}/01-initial.png" width="480" alt="{画面名}の初期表示（PC）"> | <img src="images/{SCR-00-xxx}/0X-initial-sp.png" width="200" alt="{画面名}の初期表示（スマートフォン）"> |
+
+| {エラー表示など（A-00）} |
+|---|
+| <img src="images/{SCR-00-xxx}/02-xxx.png" width="320" alt="{どの状態か}"> |
+
 ## 2. 画面遷移
 
 | No | 遷移元 | 操作・条件 | 遷移先 | 備考 |
@@ -74,6 +90,7 @@ docs/screens/{画面ID}-{英語名}.md（例：docs/screens/SCR-02-login.md）�
 | 確認した環境 | {本番 https://hotel-example-site.takeyaqa.dev/ja/ ／ ローカル（hotel-example-site のコミット：xxxxxxx）} |
 | ブラウザ | {Google Chrome 000} |
 | 画面サイズ | {PC（1280×800）など} |
+| スクリーンショット | {撮影方法（手動、Playwright など）と解像度} |
 
 ## 変更履歴
 
