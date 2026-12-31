@@ -17,8 +17,9 @@ qa-portfolio/
 │   ├── templates/               # ドキュメントのテンプレート
 │   │   ├── screen-spec.md       # 画面仕様書のテンプレート
 │   │   └── suspected-issues.md  # 不具合疑惑リストのテンプレート
-│   ├── screens/                 # 画面仕様書（画面ごとに1ファイル）（作成予定）
-│   ├── suspected-issues.md      # 不具合疑惑リスト（作成予定）
+│   ├── screens/                 # 画面仕様書（画面ごとに1ファイル）
+│   │   └── SCR-01-login.md      # ログイン
+│   ├── suspected-issues.md      # 不具合疑惑リスト
 │   ├── test-plan.md             # テスト計画書（範囲・方針・環境・スケジュール）（作成予定）
 │   └── test-viewpoints.md       # テスト観点表（画面・機能ごとの観点）（作成予定）
 ├── tests/                       # Playwright のE2Eテスト
